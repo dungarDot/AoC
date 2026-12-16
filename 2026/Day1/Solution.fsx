@@ -11,3 +11,13 @@ let part1 input =
     |> Array.Parallel.reduce (*)
 
 part1 input
+
+let part2 input =
+    input
+    |> Array.countBy id
+    |> Array.Parallel.sortBy snd
+    |> Array.take 3
+    |> Array.Parallel.map (fst >> int)
+    |> Array.Parallel.reduce (*)
+
+part2 input
