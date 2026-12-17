@@ -2,7 +2,7 @@ open System.IO
 
 let input = File.ReadAllLines @"2026\Day2\day2input.txt"
 
-let startString = "oygbvr"
+let startMap = "oygbvr"
 let example1 = "roygbv"
 let example2 = "vbgyor"
 let example3 = "vvvvvv"
@@ -15,17 +15,24 @@ type ProgramState = {
 }
 
 let initialState1 = {
-    currentMap = [| startString |]
+    currentMap = [| startMap |]
     currentProgram = example1.ToCharArray() |> Array.tail
     currentInstruction = example1.ToCharArray() |> Array.head
     distance = 0
 }
 
-let findMove state = 
+let processInstruction state = 
     let startChunk, endChunk =
         state.currentMap.[0].Split state.currentInstruction
         |> fun arr -> arr.[0], arr.[1]
-    
-    [| endChunk; startChunk; state.currentInstruction.ToString() |]
 
-findMove initialState1
+    {
+        state with 
+            currentMap = [| endChunk + startChunk + state.currentInstruction.ToString() |]
+            currentProgram = state.currentProgram |> Array.tail
+            currentInstruction = state.currentProgram |> Array.head
+            distance = startChunk.Length + 1 + state.distance
+    }
+
+
+processInstruction initialState1
