@@ -8,14 +8,14 @@ let example2 = "vbgyor"
 let example3 = "vvvvvv"
 
 type ProgramState = {
-    currentMap: string
+    currentMap: string array
     currentProgram: char array
     currentInstruction: char
     distance: int
 }
 
 let initialState1 = {
-    currentMap = startString
+    currentMap = [| startString |]
     currentProgram = example1.ToCharArray() |> Array.tail
     currentInstruction = example1.ToCharArray() |> Array.head
     distance = 0
@@ -23,9 +23,9 @@ let initialState1 = {
 
 let findMove state = 
     let startChunk, endChunk =
-        state.currentMap.Split state.currentInstruction
+        state.currentMap.[0].Split state.currentInstruction
         |> fun arr -> arr.[0], arr.[1]
     
-    startChunk, endChunk
+    [| endChunk; startChunk; state.currentInstruction.ToString() |]
 
 findMove initialState1
