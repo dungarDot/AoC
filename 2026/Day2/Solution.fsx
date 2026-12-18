@@ -31,14 +31,16 @@ let processInstruction state =
 
     {   state with 
             currentMap = [| endChunk + startChunk + state.currentInstruction.ToString() |]
-            currentProgram = state.currentProgram |> Array.tail
-            currentInstruction = state.currentProgram |> Array.head
+            currentProgram = try state.currentProgram |> Array.tail with | _ -> Array.empty
+            currentInstruction = try state.currentProgram |> Array.head with | _ -> 'x'
             distance = startChunk.Length + 1 + state.distance
     }
 
 let rec findSolution state =
     match state.currentProgram with
-    | [||] -> state.distance
+    | [||] -> 
+        let finalState = processInstruction state
+        finalState.distance
     | _ -> processInstruction state |> findSolution
 
 findSolution initialState1
