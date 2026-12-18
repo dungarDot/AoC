@@ -23,6 +23,14 @@ let initialState1 = {
     distance = 0
 }
 
+let inputState = {
+    currentMap = [| startMap |]
+    currentProgram = input.[0].ToCharArray() |> Array.tail
+    currentInstruction = input.[0].ToCharArray() |> Array.head
+    distance = 0
+}
+
+
 let processInstruction state = 
     let startChunk, endChunk =
         state.currentMap.[0].Split state.currentInstruction
@@ -43,4 +51,4 @@ let rec findSolution state =
         finalState.distance
     | _ -> processInstruction state |> findSolution
 
-findSolution initialState1
+let part1Solution = findSolution inputState
