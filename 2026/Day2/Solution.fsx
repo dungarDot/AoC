@@ -3,6 +3,8 @@ open System.IO
 let input = File.ReadAllLines @"2026\Day2\day2input.txt"
 
 let startMap = "oygbvr"
+
+let example0 = "obbvb"
 let example1 = "roygbv"
 let example2 = "vbgyor"
 let example3 = "vvvvvv"
@@ -16,8 +18,8 @@ type ProgramState = {
 
 let initialState1 = {
     currentMap = [| startMap |]
-    currentProgram = example1.ToCharArray() |> Array.tail
-    currentInstruction = example1.ToCharArray() |> Array.head
+    currentProgram = example0.ToCharArray() |> Array.tail
+    currentInstruction = example0.ToCharArray() |> Array.head
     distance = 0
 }
 
@@ -25,14 +27,18 @@ let processInstruction state =
     let startChunk, endChunk =
         state.currentMap.[0].Split state.currentInstruction
         |> fun arr -> arr.[0], arr.[1]
+    printfn "current distance %A" (startChunk.Length + 1 + state.distance)
 
-    {
-        state with 
+    {   state with 
             currentMap = [| endChunk + startChunk + state.currentInstruction.ToString() |]
             currentProgram = state.currentProgram |> Array.tail
             currentInstruction = state.currentProgram |> Array.head
             distance = startChunk.Length + 1 + state.distance
     }
 
+let rec findSolution state =
+    match state.currentProgram with
+    | [||] -> state.distance
+    | _ -> processInstruction state |> findSolution
 
-processInstruction initialState1
+findSolution initialState1
