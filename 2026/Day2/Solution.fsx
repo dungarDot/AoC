@@ -18,8 +18,8 @@ type ProgramState = {
 
 let initialState1 = {
     currentMap = [| startMap |]
-    currentProgram = example0.ToCharArray() |> Array.tail
-    currentInstruction = example0.ToCharArray() |> Array.head
+    currentProgram = input.[0].ToCharArray() |> Array.tail
+    currentInstruction = input.[0].ToCharArray() |> Array.head
     distance = 0
 }
 
