@@ -4,10 +4,15 @@ let input = File.ReadAllLines @"2026\Day2\day2input.txt"
 
 let startMap = "oygbvr"
 
-let example0 = "obbvb"
-let example1 = "roygbv"
-let example2 = "vbgyor"
-let example3 = "vvvvvv"
+let part1example0 = "obbvb"
+let part1example1 = "roygbv"
+let part1example2 = "vbgyor"
+let part1example3 = "vvvvvv"
+
+let part2example0 = "rybryb"
+let part2example1 = "vrvbvg"
+let part2example2 = "groovyyoyo"
+let part2example3 = "roygbvroygbvroygbv"
 
 type ProgramState = {
     currentMap: string array
